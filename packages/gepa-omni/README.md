@@ -19,6 +19,11 @@ build this directory as a Python distribution and install that distribution;
 installing the marketplace plugin alone does not add the `gepa_omni` module to
 an application's Python environment.
 
+The install uses upstream GEPA without its `full` extra. MLflow, Weights &
+Biases, and Hugging Face Datasets are not required. If a separate application
+uses upstream GEPA tracking, it should install and configure that integration
+explicitly in its own environment.
+
 ## Optimize a candidate
 
 ```python

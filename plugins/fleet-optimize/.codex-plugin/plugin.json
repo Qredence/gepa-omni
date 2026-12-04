@@ -1,6 +1,6 @@
 {
   "name": "fleet-optimize",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Optimize scorable artifacts with GEPA Omni orchestration and GEPA's latest parallel-proposal workflow.",
   "author": {
     "name": "Qredence",

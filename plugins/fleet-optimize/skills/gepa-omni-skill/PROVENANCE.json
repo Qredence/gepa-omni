@@ -13,7 +13,7 @@
       "runner and budget contracts"
     ],
     "independent_runtime": true,
-    "upstream_package_dependency": "gepa[full]"
+    "upstream_package_dependency": "gepa"
   },
   "files": [
     "scripts/native_omni/core.py",
