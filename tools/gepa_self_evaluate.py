@@ -4,10 +4,10 @@
 The harness executes generated candidate source in a clean, temporary fixture.
 This is a trusted-development operation and requires the explicit
 ``--allow-candidate-execution`` flag. It never writes candidates into the
-checkout. Run it from an environment that has ``gepa[full]``, ``pytest``,
-``ruff``, and the OpenAI-compatible Chat Completions environment:
+checkout. Run it from the repository development environment with
+OpenAI-compatible Chat Completions configured:
 
-    uv run --with "gepa[full] @ git+https://github.com/gepa-ai/gepa.git@ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309" \
+    uv run --locked \
         python plugins/fleet-optimize/skills/gepa-omni-skill/scripts/self_evaluate.py \
         --allow-candidate-execution \
         --plugin-eval-command "node /path/to/plugin-eval.js"
@@ -459,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
         from gepa.optimize_anything import OptimizeAnythingConfig, optimize_anything
     except ImportError as exc:
         print(
-            f"GEPA self-evaluation requires the latest upstream `gepa[full]` API: {exc}",
+            f"GEPA self-evaluation requires the pinned upstream GEPA API: {exc}",
             file=sys.stderr,
         )
         return 2

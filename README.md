@@ -1,6 +1,6 @@
 # Qredence Optimization Marketplace
 
-This repository publishes one marketplace plugin, **`fleet-optimize` 0.2.0**.
+This repository publishes one marketplace plugin, **`fleet-optimize` 0.3.0**.
 The plugin contains two independent optimization skills, while the repository
 also builds a separate Python distribution named **`gepa-omni`**.
 
@@ -19,29 +19,37 @@ plugin payload.
 
 ## Install the plugin
 
-Add the marketplace and install its one plugin:
+Clone once so the plugin and its Python runtime come from the same revision:
 
 ```bash
-codex plugin marketplace add Qredence/gepa-omni
-codex plugin add fleet-optimize@Qredence
+git clone https://github.com/Qredence/gepa-omni.git
+export GEPA_OMNI_CHECKOUT="$(pwd)/gepa-omni"
 ```
 
-Start a new task after installation so the skills load. For example:
+For a pinned install, set `GEPA_OMNI_REV` to the tag or commit you reviewed and
+run `git -C "$GEPA_OMNI_CHECKOUT" checkout --detach "$GEPA_OMNI_REV"` before
+installing. Then install **Fleet Optimize** in your host:
 
-```text
-Use $gepa-omni-skill to improve this prompt against my evaluator and report
-the held-out score separately.
-```
+| Host | Add marketplace | Install plugin |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/plugins/build/plugins) | `codex plugin marketplace add "$GEPA_OMNI_CHECKOUT"` | `codex plugin add fleet-optimize@Qredence` |
+| [Claude Code](https://code.claude.com/docs/en/plugins/install) | `claude plugin marketplace add "$GEPA_OMNI_CHECKOUT"` | `claude plugin install fleet-optimize@qredence` |
 
-```text
-Use $fleet-optimize-skill to optimize this candidate with P×N proposals and
-choose a batch evaluator that fits my provider capacity.
-```
+Then follow the one-time [Python runtime setup](plugins/fleet-optimize/skills/gepa-omni-skill/references/setup.md).
+Installing the plugin loads its skills; it does not install Python dependencies
+or reuse your Codex or Claude Code credentials for model calls. The default
+runtime does not install MLflow, Weights & Biases, or Hugging Face Datasets.
 
-The marketplace entry is [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
-It points to `./plugins/fleet-optimize`. Portable plugin consumers use
-`plugin.json`; Codex uses `.codex-plugin/plugin.json`. Both manifests include
-the same two skills.
+Start a new task and ask:
+
+> Use the GEPA Omni skill to improve this prompt against my evaluator.
+> Cap the search at 40 evaluator calls, budget held-out evaluation separately,
+> and show me the baseline, candidate diff, and held-out score before applying
+> anything.
+
+Use `fleet-optimize-skill` when you specifically need parallel proposals or
+grouped evaluation. Both hosts load the same skills; the plugin does not
+launch either host as a proposer.
 
 ## Use the Python package
 
@@ -187,11 +195,11 @@ for endpoint configuration.
 
 ## Development and packaging
 
-Use Python 3.11+ and `uv`. The development group and Python package pin
-upstream GEPA to `ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309` because the
+Use Python 3.11+ and `uv`. The development group uses the local Python
+package, which pins upstream GEPA to `ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309` because the
 engine-pluggable parallel-proposal API used here is ahead of a published
-release. Update the revision in the root and package `pyproject.toml` files
-together, then refresh the lockfile:
+release. Update the revision in `packages/gepa-omni/pyproject.toml`, then refresh
+the lockfile:
 
 ```bash
 uv lock --upgrade-package gepa
@@ -215,14 +223,6 @@ non-interactive and makes no model call unless `--test-lm` is supplied:
 ```bash
 uv run python plugins/fleet-optimize/skills/gepa-omni-skill/scripts/preflight.py --engine gepa
 uv run python plugins/fleet-optimize/skills/gepa-omni-skill/scripts/preflight.py --engine omni
-```
-
-For Fleet Optimize, set `PLUGIN_ROOT` to the installed plugin directory and
-run its preflight. It checks required upstream symbols and fails when the API
-is incompatible instead of silently selecting an older one:
-
-```bash
-uv run python "$PLUGIN_ROOT/skills/fleet-optimize-skill/scripts/preflight.py"
 ```
 
 For plugin payload validation, set `PLUGIN_CREATOR` to the checkout of the

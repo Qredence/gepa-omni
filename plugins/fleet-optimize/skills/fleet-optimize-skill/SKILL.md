@@ -17,31 +17,13 @@ latest upstream GEPA `optimize_anything` API and its P×N proposal strategies.
 
 Fleet Optimize is a thin skill-owned launcher around upstream GEPA. It does
 not vendor GEPA or import the `gepa_omni` package or the GEPA Omni skill.
-Development and
-latest-source setup uses:
+Use the same [lean Python runtime](../gepa-omni-skill/references/setup.md)
+as the GEPA Omni skill. The host installs the skill files, not Python
+dependencies. Before a live run, set `PLUGIN_ROOT` to the installed plugin
+directory and run the non-interactive preflight with the prepared interpreter:
 
 ```bash
-uv sync --project . --group dev
-```
-
-When the published package does not yet contain the current parallel-proposal
-surface, install the upstream implementation explicitly:
-
-```bash
-uv pip install "gepa[full] @ git+https://github.com/gepa-ai/gepa.git@ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309"
-```
-
-Set `PLUGIN_ROOT` to the installed plugin directory before running the
-preflight. For example, use the plugin path supplied by your host:
-
-```bash
-export PLUGIN_ROOT="/path/to/fleet-optimize"
-```
-
-Before a real run, use the non-interactive preflight:
-
-```bash
-uv run python "$PLUGIN_ROOT/skills/fleet-optimize-skill/scripts/preflight.py"
+"$GEPA_OMNI_PYTHON" "$PLUGIN_ROOT/skills/fleet-optimize-skill/scripts/preflight.py"
 ```
 
 The preflight checks the installed upstream surface and the process-scoped

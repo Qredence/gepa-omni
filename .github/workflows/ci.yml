@@ -34,5 +34,7 @@ jobs:
           uv build packages/gepa-omni
           clean_dir="$(mktemp -d)"
           uv venv "$clean_dir/venv"
-          uv pip install --python "$clean_dir/venv/bin/python" --no-deps packages/gepa-omni/dist/*.whl
+          uv pip install --python "$clean_dir/venv/bin/python" packages/gepa-omni/dist/*.whl
+          uv pip check --python "$clean_dir/venv/bin/python"
           "$clean_dir/venv/bin/python" -c "from gepa_omni import OmniConfig, optimize, run_optimization; print(OmniConfig.__name__, callable(optimize), callable(run_optimization))"
+          "$clean_dir/venv/bin/python" -c 'from importlib.util import find_spec; assert not any(find_spec(name) for name in ("mlflow", "wandb", "datasets"))'

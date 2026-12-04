@@ -1,0 +1,14 @@
+{
+  "name": "qredence",
+  "description": "Qredence tools for evaluator-driven optimization.",
+  "owner": {
+    "name": "Qredence"
+  },
+  "plugins": [
+    {
+      "name": "fleet-optimize",
+      "source": "./plugins/fleet-optimize",
+      "description": "Improve scorable artifacts against an evaluator with GEPA."
+    }
+  ]
+}

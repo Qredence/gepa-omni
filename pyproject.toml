@@ -5,17 +5,12 @@ description = "Developer tooling and tests for the Qredence optimization plugin 
 requires-python = ">=3.11"
 dependencies = []
 
-# GEPA's latest upstream main is used while the parallel-proposal API is ahead
-# of the newest published release. The lockfile records the exact revision used
-# by CI; refresh it intentionally when moving to a newer upstream revision.
-
 [dependency-groups]
 dev = [
     "coverage[toml]>=7.0",
     "pytest>=8.0",
     "ruff>=0.15.2",
     "gepa-omni",
-    "gepa[full] @ git+https://github.com/gepa-ai/gepa.git@ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309"
 ]
 
 [tool.pytest.ini_options]
@@ -44,7 +39,6 @@ max-complexity = 18
 
 [tool.uv]
 package = false
-override-dependencies = ["cryptography>=50.0.0"]
 
 [tool.uv.sources]
 gepa-omni = { path = "packages/gepa-omni" }

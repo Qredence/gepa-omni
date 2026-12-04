@@ -550,3 +550,36 @@ def test_backend_aliases_do_not_override_replacement():
         assert replace(cls(agent_backend="pi"), agent_backend="claude").agent_backend == "claude"
         with pytest.raises(ValueError, match="conflicts"):
             cls(agent_backend="pi", runner_profile="codex")
+
+
+def test_real_gepa_runs_a_bounded_baseline_and_scores_heldout_after_selection(tmp_path, monkeypatch):
+    def no_network(*_args, **_kwargs):
+        raise AssertionError("baseline-only optimization must not call a model")
+
+    monkeypatch.setattr("socket.create_connection", no_network)
+    monkeypatch.setattr("gepa_omni.api._legacy_runner", lambda: None)
+    seen = []
+
+    def evaluate(candidate, example):
+        seen.append((candidate, example))
+        return 0.75, {"feedback": "baseline"}
+
+    result = optimize(
+        "seed",
+        evaluator=evaluate,
+        dataset=["train"],
+        valset=["validation"],
+        test_set=["heldout"],
+        api_key="fixture",
+        config=OmniConfig(
+            strategy="gepa",
+            max_evals=1,
+            model="offline-model",
+            base_url="http://127.0.0.1:1/v1",
+            run_dir=str(tmp_path / "run"),
+            output_dir=str(tmp_path / "out"),
+        ),
+    )
+    assert (result.best_candidate, result.best_score, result.total_evals) == ("seed", 0.75, 1)
+    assert result.metadata["heldout_score"] == 0.75
+    assert seen == [("seed", "validation"), ("seed", "heldout")]

@@ -58,7 +58,7 @@ def test_portable_manifest_matches_agent_plugins_schema_contract() -> None:
     assert set(author) <= {"name", "email", "url"}
     assert all(isinstance(value, str) for value in author.values())
 
-    assert manifest["version"] == "0.2.0"
+    assert manifest["version"] == "0.3.0"
     assert isinstance(manifest["description"], str)
     assert isinstance(manifest["homepage"], str)
     assert isinstance(manifest["repository"], str)
@@ -112,6 +112,16 @@ def test_marketplace_resolves_fleet_optimize_with_installation_policy() -> None:
         "authentication": "ON_INSTALL",
     }
     assert entry["category"] == "Developer Tools"
+
+
+
+def test_claude_marketplace_points_at_the_same_plugin() -> None:
+    marketplace = _load_manifest(PROJECT_ROOT / ".claude-plugin" / "marketplace.json")
+    assert marketplace["name"] == "qredence"
+    entries = marketplace["plugins"]
+    assert isinstance(entries, list) and len(entries) == 1
+    assert entries[0]["name"] == PLUGIN_NAME
+    assert (PROJECT_ROOT / entries[0]["source"]).resolve() == (PLUGINS_ROOT / PLUGIN_NAME).resolve()
 
 
 def test_plugin_payload_has_local_license_and_distinct_manifests() -> None:
