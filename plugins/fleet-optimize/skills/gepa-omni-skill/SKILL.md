@@ -17,11 +17,12 @@ proposal sampling or grouped evaluation.
    return a higher-is-better score and details such as expected versus actual.
 2. Keep representative validation examples for selection and a separate
    held-out set for final reporting. Do not tune against the held-out set.
-3. Start with `strategy="gepa"` and a small explicit `max_evals` budget. Use
+3. Start with `strategy="gepa"` and a small explicit `max_evals` search budget.
+   Budget held-out scoring and any separately measured baseline on top. Use
    `auto` when comparing engines is worth the pilot cost; use `omni` only for
    an intentional portfolio experiment. See [engine choices](references/engines.md).
 4. Report the seed and best validation scores, held-out results, evaluation
-   count, and candidate diff. Show regressions. Keep the original unchanged
+   counts by phase, and candidate diff. Show regressions. Keep the original unchanged
    unless the user approves applying the candidate.
 
 Use the [lean runtime setup](references/setup.md) from an installed Codex or

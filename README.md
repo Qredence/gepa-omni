@@ -19,12 +19,21 @@ plugin payload.
 
 ## Install the plugin
 
-Install **Fleet Optimize** in your host:
+Clone once so the plugin and its Python runtime come from the same revision:
+
+```bash
+git clone https://github.com/Qredence/gepa-omni.git
+export GEPA_OMNI_CHECKOUT="$(pwd)/gepa-omni"
+```
+
+For a pinned install, set `GEPA_OMNI_REV` to the tag or commit you reviewed and
+run `git -C "$GEPA_OMNI_CHECKOUT" checkout --detach "$GEPA_OMNI_REV"` before
+installing. Then install **Fleet Optimize** in your host:
 
 | Host | Add marketplace | Install plugin |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/plugins/build/plugins) | `codex plugin marketplace add Qredence/gepa-omni` | `codex plugin add fleet-optimize@Qredence` |
-| [Claude Code](https://code.claude.com/docs/en/plugins/install) | `claude plugin marketplace add Qredence/gepa-omni` | `claude plugin install fleet-optimize@qredence` |
+| [Codex](https://developers.openai.com/plugins/build/plugins) | `codex plugin marketplace add "$GEPA_OMNI_CHECKOUT"` | `codex plugin add fleet-optimize@Qredence` |
+| [Claude Code](https://code.claude.com/docs/en/plugins/install) | `claude plugin marketplace add "$GEPA_OMNI_CHECKOUT"` | `claude plugin install fleet-optimize@qredence` |
 
 Then follow the one-time [Python runtime setup](plugins/fleet-optimize/skills/gepa-omni-skill/references/setup.md).
 Installing the plugin loads its skills; it does not install Python dependencies
@@ -34,8 +43,9 @@ runtime does not install MLflow, Weights & Biases, or Hugging Face Datasets.
 Start a new task and ask:
 
 > Use the GEPA Omni skill to improve this prompt against my evaluator.
-> Start with the baseline, cap the run at 40 evaluations, and show me the
-> candidate diff and held-out score before applying anything.
+> Cap the search at 40 evaluator calls, budget held-out evaluation separately,
+> and show me the baseline, candidate diff, and held-out score before applying
+> anything.
 
 Use `fleet-optimize-skill` when you specifically need parallel proposals or
 grouped evaluation. Both hosts load the same skills; the plugin does not
