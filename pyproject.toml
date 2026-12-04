@@ -2,7 +2,7 @@
 name = "qredence-optimization-marketplace"
 version = "0.1.0"
 description = "Developer tooling and tests for the Qredence optimization plugin marketplace."
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = []
 
 # GEPA's latest upstream main is used while the parallel-proposal API is ahead
@@ -32,7 +32,7 @@ pythonpath = [
 ]
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 120
 exclude = ["tests"]
 

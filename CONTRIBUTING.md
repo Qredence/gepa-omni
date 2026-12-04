@@ -7,7 +7,7 @@ Python distribution is built from `packages/gepa-omni`.
 
 ## Development setup
 
-Use Python 3.10+ and `uv`:
+Use Python 3.11+ and `uv`:
 
 ```bash
 uv sync --locked --group dev

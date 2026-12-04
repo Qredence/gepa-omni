@@ -13,7 +13,7 @@ From this repository, install the local package with:
 uv pip install ./packages/gepa-omni
 ```
 
-The package requires Python 3.10+ and declares the validated upstream GEPA Git
+The package requires Python 3.11+ and declares the validated upstream GEPA Git
 revision in its project metadata. To install from another project, publish or
 build this directory as a Python distribution and install that distribution;
 installing the marketplace plugin alone does not add the `gepa_omni` module to

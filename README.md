@@ -187,7 +187,7 @@ for endpoint configuration.
 
 ## Development and packaging
 
-Use Python 3.10+ and `uv`. The development group and Python package pin
+Use Python 3.11+ and `uv`. The development group and Python package pin
 upstream GEPA to `ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309` because the
 engine-pluggable parallel-proposal API used here is ahead of a published
 release. Update the revision in the root and package `pyproject.toml` files

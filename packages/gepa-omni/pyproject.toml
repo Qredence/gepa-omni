@@ -7,7 +7,7 @@ name = "gepa-omni"
 version = "0.3.0"
 description = "Stable public orchestration API for the GEPA Omni optimization plugin."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "gepa[full] @ git+https://github.com/gepa-ai/gepa.git@ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
 ]
